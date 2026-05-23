@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Cleaning & Structural Validation System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Project</span>
+        <h1>Data Cleaning & Structural Validation System</h1>
+        <p>Turn messy raw datasets into clean, reliable analytics-ready data with a guided pipeline for profiling, deduplication, validation, standardization and export.</p>
+        <div class="hero-actions">
+          <label class="button primary">
+            Upload CSV
+            <input id="fileInput" type="file" accept=".csv" hidden />
+          </label>
+          <button id="exportCsvBtn" class="button secondary" disabled>Export Clean CSV</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="pipeline-card">
+          <div class="pipeline-step">1. Input</div>
+          <div class="pipeline-step">2. Profile</div>
+          <div class="pipeline-step">3. Deduplicate</div>
+          <div class="pipeline-step">4. Validate</div>
+          <div class="pipeline-step">5. Standardize</div>
+          <div class="pipeline-step">6. Export</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="overview cards-grid">
+        <article class="card">
+          <h2>Data Profiling</h2>
+          <p>Inspect quality metrics such as record count, duplicate rate, missing fields, and data type consistency.</p>
+        </article>
+        <article class="card">
+          <h2>Duplicate Removal</h2>
+          <p>Detect exact and fuzzy repeated rows. Keep the best version and remove redundant duplicates.</p>
+        </article>
+        <article class="card">
+          <h2>Validation & Formatting</h2>
+          <p>Validate formats, ranges, and required fields. Normalize dates, emails, and numeric values for analysis-ready output.</p>
+        </article>
+      </section>
+
+      <section class="workflow">
+        <div class="section-header">
+          <h2>How the pipeline works</h2>
+          <p>Clean data flows through structured stages, with automated checks and corrective actions.</p>
+        </div>
+        <div class="flow-grid">
+          <div class="flow-item"><strong>Raw Dataset</strong><span>Upload source file</span></div>
+          <div class="flow-item"><strong>Profile</strong><span>Analyze quality and issues</span></div>
+          <div class="flow-item"><strong>Deduplicate</strong><span>Remove repeat rows</span></div>
+          <div class="flow-item"><strong>Handle Missing</strong><span>Fill or flag nulls</span></div>
+          <div class="flow-item"><strong>Validate</strong><span>Enforce correct types</span></div>
+          <div class="flow-item"><strong>Standardize</strong><span>Normalize formats</span></div>
+          <div class="flow-item"><strong>Clean Output</strong><span>Download or export</span></div>
+        </div>
+      </section>
+
+      <section class="report-panel">
+        <div class="report-summary">
+          <h3>Quality Summary</h3>
+          <div class="metrics-grid">
+            <div class="metric"><span id="recordCount">0</span><p>Records</p></div>
+            <div class="metric"><span id="duplicateCount">0</span><p>Duplicates</p></div>
+            <div class="metric"><span id="missingCount">0</span><p>Missing values</p></div>
+            <div class="metric"><span id="issueCount">0</span><p>Validation issues</p></div>
+          </div>
+        </div>
+
+        <div class="report-detail">
+          <h3>Data Preview</h3>
+          <div class="table-wrapper">
+            <table id="outputTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
